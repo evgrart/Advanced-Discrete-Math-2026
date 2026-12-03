@@ -133,3 +133,12 @@
 
 + [Карпов. Теория графов](https://github.com/evgrart/Advanced-Discrete-Math-2026/blob/main/literature/graphs_dk.pdf)
 > Книга Дмитрия Валерьевича. Расширенный вариант лекций.
+
+---
+
+### Практика 10. Графы. Паросочетания | [ser-9](practice_sheets/practice9/practice9.pdf)
+
+> Решаем паросочетания. Тема достаточно умная и хайповая.
+
++ [Карпов. Теория графов](https://github.com/evgrart/Advanced-Discrete-Math-2026/blob/main/literature/graphs_dk.pdf)
+> Книга Дмитрия Валерьевича. Расширенный вариант лекций.
