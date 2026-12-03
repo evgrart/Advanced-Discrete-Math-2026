@@ -136,7 +136,7 @@
 
 ---
 
-### Практика 10. Графы. Паросочетания | [ser-9](practice_sheets/practice9/practice9.pdf)
+### Практика 10. Графы. Паросочетания | [ser-9](practice_sheets/practice10/practice10.pdf)
 
 > Решаем паросочетания. Тема достаточно умная и хайповая.
 
