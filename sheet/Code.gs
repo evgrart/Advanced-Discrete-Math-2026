@@ -718,6 +718,34 @@ function applyControlWorkSettings() {
   }
 }
 
+function repairCwHighlights() {
+  const central = SpreadsheetApp.openById(getCentralId_());
+  const count = clearCwRowFills_(central.getSheetByName(DM.cw), cwBlocks_());
+  SpreadsheetApp.flush();
+  central.toast(`CW. Исправлено строк — ${count}.`);
+  return count;
+}
+
+function clearCwRowFills_(sheet, blocks) {
+  const greens = new Set(['#c6e0b4', '#d8edd3']);
+  const plain = [];
+  const attempts = [];
+  for (const { firstRow, lastRow } of blocks) {
+    const backgrounds = sheet.getRange(firstRow, 1, lastRow - firstRow + 1, 10).getBackgrounds();
+    backgrounds.forEach((colors, index) => {
+      if (!colors.slice(1).every(color => greens.has(color.toLowerCase()))) return;
+      const row = firstRow + index;
+      plain.push(`A${row}:B${row}`, `D${row}:J${row}`);
+      attempts.push(`C${row}`);
+    });
+  }
+  if (attempts.length) {
+    sheet.getRangeList(plain).setBackground(null);
+    sheet.getRangeList(attempts).setBackground('#FFF2CC');
+  }
+  return attempts.length;
+}
+
 function syncControlWorkLayout_(central) {
   validateControlWorkSettings_();
   const sheet = central.getSheetByName(DM.cw);
@@ -748,6 +776,7 @@ function syncControlWorkLayout_(central) {
       return [`=IF(A${row}="","",SUM(E${row}:J${row})*IF(C${row}="",1,1/2^(C${row}-1)))`];
     }));
   });
+  clearCwRowFills_(sheet, blocks);
   const rules = [];
   sheet.getConditionalFormatRules().forEach(rule => {
     const ranges = rule.getRanges().filter(range => !blocks.some(block =>

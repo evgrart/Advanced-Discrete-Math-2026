@@ -15,6 +15,11 @@ class Range {
       Array.from({ length: this.width }, (_, x) => this.sheet.data[this.row + y - 1]?.[this.column + x - 1] ?? ''));
   }
   getDisplayValues() { return this.getValues().map(row => row.map(String)); }
+  getBackgrounds() {
+    return Array.from({ length: this.height }, (_, y) =>
+      Array.from({ length: this.width }, (_, x) =>
+        this.sheet.fills.get(`${this.row + y}:${this.column + x}`) || '#ffffff'));
+  }
   getFormulas() {
     return Array.from({ length: this.height }, (_, y) =>
       Array.from({ length: this.width }, (_, x) => this.sheet.formulas.get(`${this.row + y}:${this.column + x}`) || ''));
@@ -78,6 +83,7 @@ class Sheet {
   constructor(name, maxColumns = 35) {
     Object.assign(this, { name, maxColumns, data: [], formulas: new Map(), rules: [], hidden: new Set(), writes: 0 });
     this.maxRows = 40;
+    this.fills = new Map();
     this.validations = new Map([[4, 'Да,Нет']]);
     this.formattedRows = new Set();
     this.hiddenRows = new Set();
@@ -87,6 +93,17 @@ class Sheet {
     this.data[row - 1][col - 1] = value;
   }
   getRange(...args) { return new Range(this, ...args); }
+  getRangeList(addresses) {
+    return { setBackground: color => {
+      for (const address of addresses) {
+        const [, start, row, end, last] = /^([A-J])(\d+)(?::([A-J])(\d+))?$/.exec(address);
+        assert.equal(last || row, row);
+        for (let col = start.charCodeAt(0); col <= (end || start).charCodeAt(0); col++) {
+          this.fills.set(`${row}:${col - 64}`, color);
+        }
+      }
+    } };
+  }
   getName() { return this.name; }
   getLastRow() { return Math.max(5, this.data.length); }
   getLastColumn() {
@@ -677,6 +694,46 @@ test('five-task CW upgrade preserves scores and attempts and applies sixth-task 
   assert.equal(cw.rules.length, 3);
   assert.equal(cw.getRange(92, 4).getFormulas()[0][0], '=IF(A92="","",SUM(E92:J92)*IF(C92="",1,1/2^(C92-1)))');
   assert.equal(cw.getRange(185, 4).getFormulas()[0][0], '=IF(A185="","",SUM(E185:J185)*IF(C185="",1,1/2^(C185-1)))');
+});
+
+test('CW removes stale green row fills without changing results, unrelated colors or pass thresholds', () => {
+  const { context: c, dm } = setup();
+  dm.cwRequiredSolvedTasks = { 1: 3, 2: 3 };
+  const cw = new Sheet('CW', 10);
+  const central = { getSheetByName: () => cw, toast() {} };
+  c.SpreadsheetApp.openById = () => central;
+  dm.centralFileId = 'central';
+  const rows = [3, 92, 96, 97, 104, 106, 115, 185];
+  rows.forEach((row, i) => {
+    cw.getRange(row, 1, 1, 10).setValues([['Имя', 'Немат', 1, 12, 4, 4, 4, '', '', '']]);
+    cw.getRange(row, 4).setFormula(`=SUM(E${row}:J${row})`);
+    for (let col = 1; col <= 10; col++) cw.fills.set(`${row}:${col}`, i % 2 ? '#c6e0b4' : '#D8EDD3');
+  });
+  cw.fills.set('100:1', '#c6e0b4');
+  cw.fills.set('100:6', '#d8edd3');
+  for (let col = 1; col <= 10; col++) cw.fills.set(`95:${col}`, '#c6e0b4');
+  const before = JSON.stringify([cw.data, Array.from(cw.formulas), cw.writes]);
+  assert.equal(c.repairCwHighlights(), rows.length);
+  assert.equal(c.repairCwHighlights(), 0);
+  assert.equal(JSON.stringify([cw.data, Array.from(cw.formulas), cw.writes]), before);
+  for (const row of rows) {
+    const expected = Array(10).fill('#ffffff');
+    expected[2] = '#FFF2CC';
+    assert.deepEqual(cw.getRange(row, 1, 1, 10).getBackgrounds()[0], expected);
+  }
+  assert.equal(cw.fills.get('100:6'), '#d8edd3');
+  assert.equal(cw.fills.get('100:1'), '#c6e0b4');
+  assert.equal(cw.fills.get('95:3'), '#c6e0b4');
+  for (let col = 1; col <= 10; col++) cw.fills.set(`97:${col}`, '#c6e0b4');
+  c.syncControlWorkLayout_(central);
+  assert.equal(cw.fills.get('97:3'), '#FFF2CC');
+  assert.equal(cw.rules.length, 2);
+  cw.rules.forEach((rule, i) => {
+    const [range] = rule.getRanges();
+    assert.deepEqual([range.getRow(), range.getColumn(), range.getNumRows(), range.getNumColumns()],
+      [i ? 96 : 3, 1, 90, 1]);
+    assert.match(rule.formula, />=3\)$/);
+  });
 });
 
 test('CW roster synchronization keeps six scores and attempts separately for each KR when students move', () => {
