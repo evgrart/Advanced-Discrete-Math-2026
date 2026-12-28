@@ -1,81 +1,39 @@
-% !TeX program = pdflatex
-% Редактируемая версия КР1 «Перепись 1» по фотографии.
-% Три одинаковых экземпляра на одной странице A4.
-% Сборка: pdflatex cw_1_dop.tex
-\documentclass[a4paper,10pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{cmap}
 \usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[russian]{babel}
+\usepackage[left=4mm,right=4mm,top=3mm,bottom=3mm]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{geometry,enumitem}
-\usepackage[expansion=false]{microtype}
-\usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={КР1. Множества, логика и комбинаторика. Перепись 1}}
-\geometry{left=24mm,right=24mm,top=9mm,bottom=9mm}
+
 \pagestyle{empty}
-\setlength{\parindent}{0pt}
+\setlength{\parindent}{1.5em}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1em}
 
-% Изменения в этом блоке автоматически появятся во всех трёх экземплярах.
-\newcommand{\controlwork}{%
-\begin{minipage}[t]{\linewidth}
-\fontsize{9pt}{10.4pt}\selectfont
-\noindent\makebox[\linewidth]{\hfill Дискретная математика (продвинутый поток)}
-\par\vspace{4pt}
-{\centering\bfseries\fontsize{10pt}{12pt}\selectfont
-КР1. Множества, логика и комбинаторика. Перепись 1\par}
-\vspace{4pt}\hrule height 0.4pt\vspace{5pt}
-\begin{enumerate}[leftmargin=1.42em,label=\arabic*.,itemsep=3pt,
-  topsep=0pt,parsep=0pt,partopsep=0pt]
-\item Сколько целых неотрицательных решений имеет неравенство
-$x_1+x_2+\cdots+x_m<n$?
+\newcommand{\examcopy}{%
+  \noindent\makebox[\linewidth][c]{\bfseries ИТМО. 1 семестр. ДМ. Контрольная работа №1. Перепись 1}\par
+  \smallskip
+  {\itshape Множества, логика и комбинаторика. Продвинутый поток.\par}
 
-\item Пусть $f\colon A\to B$, $g\colon B\to C$ и $g\circ f$ --- биекция.
-Докажите, что $f$ инъективна, а $g$ сюръективна.
-Обязаны ли $f$ и $g$ быть биекциями?
-
-\item Булева функция $f(x,y,z)$ обладает следующим свойством:
-замена значения любой переменной с $0$ на $1$ при неизменных значениях
-остальных переменных не может уменьшить значение функции.
-Известно, что $f(0,1,0)=f(1,0,1)=1$, а её СКНФ содержит ровно три
-дизъюнкта. Восстановите функцию и запишите её СДНФ и СКНФ.
-Обоснуйте единственность ответа.
-
-\item После практики по дискретной математике Рами едет домой на машине.
-В одном километре позади него --- автобус со студентами, желающими
-отомстить за сложный вариант контрольной. Через каждые $10$ минут
-расстояние между Рами и автобусом изменяется ровно на $1$ км:
-увеличивается или уменьшается. Все варианты изменения расстояния
-равновероятны. С какой вероятностью автобус догонит Рами впервые
-спустя $2m+1$ таких изменений?
-
-\item Рассмотрим множество всех бесконечных последовательностей из цифр
-от $0$ до $9$, периодических начиная с некоторого места.
-Начало последовательности и длина периода могут быть любыми.
-Докажите, что это множество счётно.
-
-\item Чётно или нечётно число неупорядоченных разбиений числа $99$
-на попарно различные положительные слагаемые? Ответьте на тот же
-вопрос для числа $100$. Обоснуйте ответы, не вычисляя сами количества
-разбиений.
-\end{enumerate}
-\end{minipage}%
+  \textbf{1.} Сколько целых неотрицательных решений имеет неравенство $x_1+x_2+\cdots+x_m<n$?\par
+  \textbf{2.} Пусть $f\colon A\to B$, $g\colon B\to C$ и $g\circ f$ --- биекция. Докажите, что $f$ инъективна, а $g$ сюръективна. Обязаны ли $f$ и $g$ быть биекциями?\par
+  \textbf{3.} Булева функция $f(x,y,z)$ обладает следующим свойством: замена значения любой переменной с $0$ на $1$ при неизменных значениях остальных переменных не может уменьшить значение функции. Известно, что $f(0,1,0)=f(1,0,1)=1$, а её СКНФ содержит ровно три дизъюнкта. Восстановите функцию и запишите её СДНФ и СКНФ. Обоснуйте единственность ответа.\par
+  \textbf{4.} После практики по дискретной математике Рами едет домой на машине. В одном километре позади него --- автобус со студентами, желающими отомстить за сложный вариант контрольной. Через каждые $10$ минут расстояние между Рами и автобусом изменяется ровно на $1$ км: увеличивается или уменьшается. Все варианты изменения расстояния равновероятны. С какой вероятностью автобус догонит Рами впервые спустя $2m+1$ таких изменений?\par
+  \textbf{5.} Рассмотрим множество всех бесконечных последовательностей из цифр от $0$ до $9$, периодических начиная с некоторого места. Начало последовательности и длина периода могут быть любыми. Докажите, что это множество счётно.\par
+  \textbf{6.} Чётно или нечётно число неупорядоченных разбиений числа $99$ на попарно различные положительные слагаемые? Ответьте на тот же вопрос для числа $100$. Обоснуйте ответы, не вычисляя сами количества разбиений.\par
 }
 
-\newcommand{\cutline}{%
-\par\noindent\hbox to \linewidth{%
-\leaders\hbox to 7pt{\hss\rule{4pt}{0.35pt}\hss}\hfill}\par}
+\newlength{\examcopyheight}
+\setlength{\examcopyheight}{\dimexpr(\textheight-4pt)/3\relax}
+\newcommand{\printexamcopy}{%
+  \vbox to \examcopyheight{\vfil\examcopy\vfil}%
+}
 
 \begin{document}
-\noindent\controlwork
-\par\vfill
-\cutline
-\vfill
-\noindent\controlwork
-\par\vfill
-\cutline
-\vfill
-\noindent\controlwork
+\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
 \end{document}

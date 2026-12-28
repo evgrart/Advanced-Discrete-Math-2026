@@ -1,68 +1,42 @@
-% Восстановленная редактируемая версия КР1.
-% Формат: три одинаковых экземпляра на одной странице A4.
-% Компиляция: pdflatex cw_1.tex (два раза при необходимости).
-\documentclass[a4paper,10pt]{article}
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
 \usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[russian]{babel}
+\usepackage[left=4mm,right=4mm,top=3mm,bottom=3mm]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{geometry}
-\usepackage{enumitem}
-\usepackage{microtype}
 
-\geometry{left=24mm,right=24mm,top=9mm,bottom=9mm}
 \pagestyle{empty}
-\setlength{\parindent}{0pt}
+\setlength{\parindent}{1.5em}
 \setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
 
-% Отредактируйте этот блок: он автоматически повторится три раза.
-\newcommand{\controlwork}{%
-\begin{minipage}[t]{\linewidth}
-\fontsize{9pt}{11.4pt}\selectfont
-\noindent
-\makebox[\linewidth]{06.11.2026\hfill Дискретная математика (продвинутый поток)}
-\par\vspace{6pt}
-{\centering\bfseries\fontsize{11pt}{13pt}\selectfont
-КР1. Множества, логика и комбинаторика.\par}
-\vspace{5pt}\hrule height 0.4pt\vspace{6pt}
-\begin{enumerate}[leftmargin=1.42em,label=\arabic*.,itemsep=4.5pt,topsep=0pt,parsep=0pt,partopsep=0pt]
-  \item Сколькими способами можно разрезать прямоугольник $2\times n$ на доминошки из двух клеток?
+\newcommand{\examcopy}{%
+  \noindent\makebox[\linewidth][c]{\bfseries ИТМО. 1 семестр. ДМ. Контрольная работа №1. 06.11.2026}\par
+  \smallskip
+  {\itshape Множества, логика и комбинаторика. Продвинутый поток.\par}
 
-  \item Существует ли функция $f\colon\mathbb N\to\mathbb N$, для которой $f(X)=\mathbb N$ при любом бесконечном множестве $X\subseteq\mathbb N$?
-
-  \item Пусть $f(x_1,\ldots,x_n)\not\equiv 0,1$.
-  Заменив в СДНФ функции $f$ все $\lor$ на $\land$ и наоборот,
-  получим СКНФ некоторой функции $g$.
-  При каких $f$ выполнено $f=g$?
-  Ответ сформулируйте как условие на значения $f$ и докажите.
-
-  \item На плоскости даны $n$ точек общего положения (никакие три не лежат
-  на одной прямой). Докажите, что треугольников площади $1$ с вершинами
-  в данных точках не больше $\frac23(n^2-n)$.
-
-  \item Множества $A,B\subseteq\mathbb N$ назовём \emph{почти равными}
-  ($A\sim B$), если множество
-  $A\triangle B=(A\setminus B)\cup(B\setminus A)$ конечно.
-  Докажите, что\par
+  \textbf{1.} Сколькими способами можно разрезать прямоугольник $2\times n$ на доминошки из двух клеток?\par
+  \textbf{2.} Существует ли функция $f\colon\mathbb N\to\mathbb N$, для которой $f(X)=\mathbb N$ при любом бесконечном множестве $X\subseteq\mathbb N$?\par
+  \textbf{3.} Пусть $f(x_1,\ldots,x_n)\not\equiv 0,1$. Заменив в СДНФ функции $f$ все $\lor$ на $\land$ и наоборот, получим СКНФ некоторой функции $g$. При каких $f$ выполнено $f=g$? Ответ сформулируйте как условие на значения $f$ и докажите.\par
+  \textbf{4.} На плоскости даны $n$ точек общего положения (никакие три не лежат на одной прямой). Докажите, что треугольников площади $1$ с вершинами в данных точках не больше $\frac23(n^2-n)$.\par
+  \textbf{5.} Множества $A,B\subseteq\mathbb N$ назовём \emph{почти равными} ($A\sim B$), если множество $A\triangle B=(A\setminus B)\cup(B\setminus A)$ конечно. Докажите, что\par
   \hspace*{1.65em}а) $\sim$ --- отношение эквивалентности на $\mathcal{P}(\mathbb N)$;\par
   \hspace*{1.65em}б) каждый класс эквивалентности счётен;\par
-  \hspace*{1.65em}в) множество классов эквивалентности имеет мощность континуума.
+  \hspace*{1.65em}в) множество классов эквивалентности имеет мощность континуума.\par
+  \textbf{6.} Докажите, что число неупорядоченных разбиений натурального числа $n$ на чётные слагаемые равно числу его неупорядоченных разбиений, в которых каждое встречающееся слагаемое повторяется чётное число раз.\par
+}
 
-  \item Докажите, что число неупорядоченных разбиений натурального числа $n$
-  на чётные слагаемые равно числу его неупорядоченных разбиений,
-  в которых каждое встречающееся слагаемое повторяется чётное число раз.
-\end{enumerate}
-\end{minipage}%
+\newlength{\examcopyheight}
+\setlength{\examcopyheight}{\dimexpr(\textheight-4pt)/3\relax}
+\newcommand{\printexamcopy}{%
+  \vbox to \examcopyheight{\vfil\examcopy\vfil}%
 }
 
 \begin{document}
-\noindent\controlwork
-\par\vfill
-\noindent\hbox to \linewidth{\leaders\hbox to 7pt{\hss\rule{4pt}{0.35pt}\hss}\hfill}
-\par\vfill
-\noindent\controlwork
-\par\vfill
-\noindent\hbox to \linewidth{\leaders\hbox to 7pt{\hss\rule{4pt}{0.35pt}\hss}\hfill}
-\par\vfill
-\noindent\controlwork
+\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
 \end{document}
