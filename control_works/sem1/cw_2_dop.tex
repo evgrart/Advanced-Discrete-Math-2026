@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[left=4mm,right=4mm,top=3mm,bottom=3mm]{geometry}
+\usepackage{amsmath,amssymb}
+
+\pagestyle{empty}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\examcopy}{%
+  \noindent\makebox[\linewidth][c]{\bfseries ИТМО. 1 семестр. ДМ. Контрольная работа №2. 18.12.2026}\par
+  \smallskip
+  {\itshape Разрешается пользоваться конмпектом и записями с практики. Запрещается использование интернета! А следовательно, смартфонов, планшетов, ноутбуков итд\ldots\par}
+
+  \textbf{1.} В графе $108$ вершин. Может ли оказаться так, что среди них есть $15$ вершин степени $4$ и $8$ вершин степени $100$?\par
+  \textbf{2.} В графе $125$ вершин, степени всех вершин не менее $5$. Докажите, что есть простой цикл длины не более $6$.\par
+  \textbf{3.} Докажите, что в $10$-связном графе на не менее чем $20$ вершинах есть цикл длины не менее $20$.\par
+  \textbf{4.} В стране некоторые пары городов были соединены дорогами так, что из любого города можно было доехать до любого другого. Президент велел построить несколько новых городов и дорог так, что из любого города можно проехать в любой другой. Оказалось, что есть $100$ дорог без общих концов, соединяющих новые города со старыми. Докажите, что можно удалить часть дорог так, что между любыми двумя городами останется ровно один путь, и будет не менее $100$ городов, из которых выходит ровно одна дорога.\par
+  \textbf{5.} В двудольном графе $G(V_1,V_2,E)$ для любого подмножества $A\subset V_1$ выполнено условие $N_G(A)\ge |A|+1$ (то есть, существует не менее чем $|A|+1$ вершин из доли $V_2$, смежных с $A$). Пусть $w\in V_1$ --- фиксированная вершина. Докажите, что можно выбрать две смежных с $w$ вершины $x,y\in V_2$ и построить паросочетание, покрывающее $V_1\setminus\{w\}$ в графе $G-\{w,x,y\}$.\par
+}
+
+\newlength{\examcopyheight}
+\setlength{\examcopyheight}{\dimexpr(\textheight-4pt)/3\relax}
+\newcommand{\printexamcopy}{%
+  \vbox to \examcopyheight{\vfil\examcopy\vfil}%
+}
+
+\begin{document}
+\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\end{document}

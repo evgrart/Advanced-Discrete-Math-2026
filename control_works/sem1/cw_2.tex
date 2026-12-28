@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[left=4mm,right=4mm,top=3mm,bottom=3mm]{geometry}
+\usepackage{amsmath,amssymb}
+
+\pagestyle{empty}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\examcopy}{%
+  \noindent\makebox[\linewidth][c]{\bfseries ИТМО. 1 семестр. ДМ. Контрольная работа №2. 18.12.2026}\par
+  \smallskip
+  {\itshape Разрешается пользоваться конмпектом и записями с практики. Запрещается использование интернета! А следовательно, смартфонов, планшетов, ноутбуков итд\ldots\par}
+
+  \textbf{1.} В стране $2000$ городов. Каждый город связан беспосадочными двусторонними авиалиниями с некоторыми другими городами, причём для каждого города число исходящих из него авиалиний есть степень двойки (то есть $1,2,4,8,\ldots$). Для каждого города $A$ статистик подсчитал количество маршрутов, имеющих не более одной пересадки, связывающих $A$ с другими городами, а затем просуммировал полученные результаты по всем $2000$ городам. У него получилось $100\,000$. Докажите, что статистик ошибся.\par
+  \textbf{2.} В графе $59$ вершин, степени всех вершин не менее $3$. Докажите, что есть простой цикл длины не более $8$.\par
+  \textbf{3.} Докажите, что если двусвязный граф недвудолен, то для любой его вершины $a$ существует нечетный простой цикл, проходящий через $a$.\par
+  \textbf{4.} В связном графе $100$ вершин и $199$ ребер. Докажите, что что можно удалить все ребра некоторого цикла так, чтобы граф остался связным.\par
+  \textbf{5.} В двудольном графе $G(V_1,V_2,E)$ для любого подмножества $A\subset V_1$ выполнено условие $N_G(A)\ge |A|-67$ (то есть, существует не менее чем $|A|-67$ вершин из доли $V_2$, смежная с $A$). Докажите, что есть паросочетание, покрывающее все вершины доли $V_1$, кроме, может быть, каких-то $67$.\par
+}
+
+\newlength{\examcopyheight}
+\setlength{\examcopyheight}{\dimexpr(\textheight-4pt)/3\relax}
+\newcommand{\printexamcopy}{%
+  \vbox to \examcopyheight{\vfil\examcopy\vfil}%
+}
+
+\begin{document}
+\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\nointerlineskip\hrule
+\nointerlineskip\printexamcopy
+\end{document}
