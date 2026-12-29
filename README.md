@@ -12,7 +12,7 @@
 - [Литература](literature/)
 - [Материалы Карпова ДВ](https://logic.pdmi.ras.ru/~dvk/ITMO/)
 - [Материалы Пастора АВ](https://logic.pdmi.ras.ru/~pastor/ITMO/)
-- [Описание системы оценивания](intro/guide.md)
+- [Описание системы оценивания](intro/README.md) · [Пороги тиров](intro/README.md#5-тиры)
 
 ### Преподаватели
 

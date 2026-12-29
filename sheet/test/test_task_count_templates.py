@@ -45,11 +45,11 @@ class TaskCountTemplatesTest(unittest.TestCase):
                                 validation.formula2 == "4" and f"J{first}" in validation.sqref
                                 for validation in cw.data_validations.dataValidation))
             self.assertFalse(cw.cell(first, 10).protection.locked)
-        self.assertIn('>=55', common['I4'].value)
-        self.assertIn('>=24', common['I4'].value)
-        self.assertIn('>=35', common['I4'].value)
-        self.assertIn('>=14', common['I4'].value)
-        self.assertIn('>=17', common['I4'].value)
+        self.assertEqual(common['I4'].value,
+                         '=IF(A4="","",IF(AND(E4+IF(K4="",0,K4)>=45,F4+IF(J4="",0,J4)>=22),"S",'
+                         'IF(AND(E4+IF(K4="",0,K4)>=30,F4+IF(J4="",0,J4)>=14),"A",'
+                         'IF(E4+IF(K4="",0,K4)>=7.5,"B","F"))))')
+        self.assertEqual(common['I93'].value, builder.tier_formula(93))
         wb.close()
 
     def test_upgrading_old_central_workbook_preserves_scores_attempts_and_unrelated_cells(self):

@@ -766,6 +766,38 @@ test('CW roster synchronization keeps six scores and attempts separately for eac
   assert.equal(JSON.stringify(cw.data), before);
 });
 
+test('tier update changes only the two tier columns and matches students in ranking order', () => {
+  const { context: c, dm } = setup();
+  dm.centralFileId = 'central';
+  const common = new Sheet('Общий', 14);
+  const ranking = new Sheet('Рейтинг', 8);
+  common.getRange(4, 1, 2, 11).setValues([
+    ['Первый', 'Артём', '', 'Да', 7, 0, '', '', 'F', '', 0.5],
+    ['Второй', 'Рами', '', 'Да', 45, 21, '', '', 'A', 1, '']
+  ]);
+  ranking.getRange(4, 1, 2, 6).setValues([
+    ['Второй', 'Рами', 45, 21, 'A', 'Заметка'],
+    ['Первый', 'Артём', 7, 0, 'F', '']
+  ]);
+  c.SpreadsheetApp.openById = () => ({
+    getSheetByName: name => ({ 'Общий': common, 'Рейтинг': ranking })[name],
+    toast() {}
+  });
+  c.SpreadsheetApp.flush = () => {
+    assert.equal(common.getRange(4, 9).getFormulas()[0][0],
+      '=IF(A4="","",IF(AND(E4+IF(K4="",0,K4)>=45,F4+IF(J4="",0,J4)>=22),"S",IF(AND(E4+IF(K4="",0,K4)>=30,F4+IF(J4="",0,J4)>=14),"A",IF(E4+IF(K4="",0,K4)>=7.5,"B","F"))))');
+    common.put(4, 9, 'B');
+    common.put(5, 9, 'S');
+  };
+  c.applyTierThresholds();
+  assert.equal(common.getRange(5, 9).getFormulas()[0][0], c.tierFormula_(5));
+  assert.deepEqual(common.getRange(4, 10, 2, 2).getValues(), [['', 0.5], [1, '']]);
+  assert.deepEqual(ranking.getRange(4, 1, 2, 6).getValues(), [
+    ['Второй', 'Рами', 45, 21, 'S', 'Заметка'],
+    ['Первый', 'Артём', 7, 0, 'B', '']
+  ]);
+});
+
 test('ranking sorts by D plus CW across tiers, breaks ties by name, and excludes inactive students', () => {
   const { context: c } = setup();
   const common = new Sheet('Общий', 14);
@@ -886,6 +918,7 @@ test('D formulas still trim names after synchronization', () => {
   assert.equal(common.getRange(4, 5).getFormulas()[0][0], '=IF(A4="","",SUMIF(\'Логи\'!$A$4:$A$20,TRIM(A4),\'Логи\'!$H$4:$H$20))');
   assert.equal(common.getRange(4, 7).getFormulas()[0][0], c.krStatusFormula_(4, 1));
   assert.equal(common.getRange(4, 8).getFormulas()[0][0], c.krStatusFormula_(4, 2));
+  assert.equal(common.getRange(4, 9).getFormulas()[0][0], c.tierFormula_(4));
 });
 
 // Optional real bridge integration: pass the path of the separate private repository.

@@ -194,6 +194,12 @@ def color_tasks(ws, header_row, first_row, last_row, task_first_col=6, task_last
         formula=[f'{anchor}="-"'], fill=PatternFill("solid", fgColor=RED), font=Font(color=WHITE)))
 
 
+def tier_formula(row):
+    d = f'E{row}+IF(K{row}="",0,K{row})'
+    cw = f'F{row}+IF(J{row}="",0,J{row})'
+    return f'=IF(A{row}="","",IF(AND({d}>=45,{cw}>=22),"S",IF(AND({d}>=30,{cw}>=14),"A",IF({d}>=7.5,"B","F"))))'
+
+
 def make_common_legacy(wb):
     ws = wb.create_sheet("Общий")
     hide_top_rows(ws)
@@ -211,7 +217,7 @@ def make_common_legacy(wb):
         ws.cell(row, 6, f'=IF(A{row}="","",SUMIF(\'CW\'!$A:$A,A{row},\'CW\'!$D:$D))')
         ws.cell(row, 7, cw_status_formula(row, 3, 92))
         ws.cell(row, 8, cw_status_formula(row, 96, 185))
-        ws.cell(row, 9, f'=IF(A{row}="","",IF(AND(E{row}+IF(K{row}="",0,K{row})>=55,F{row}+IF(J{row}="",0,J{row})>=24),"S",IF(AND(E{row}+IF(K{row}="",0,K{row})>=35,F{row}+IF(J{row}="",0,J{row})>=14),"A",IF(E{row}+IF(K{row}="",0,K{row})>=17,"B","F"))))')
+        ws.cell(row, 9, tier_formula(row))
         ws.cell(row, 10, "")
         ws.cell(row, 11, "")
         ws.cell(row, 12).fill = PatternFill("solid", fgColor=INPUT)
@@ -260,7 +266,7 @@ def make_common(wb, cw_required_solved=None):
         ws.cell(row, 6, f'=IF(A{row}="","",SUMIF(\'CW\'!$A:$A,A{row},\'CW\'!$D:$D))')
         ws.cell(row, 7, cw_status_formula(row, 3, 92, cw_required_solved[1]))
         ws.cell(row, 8, cw_status_formula(row, 96, 185, cw_required_solved[2]))
-        ws.cell(row, 9, f'=IF(A{row}="","",IF(AND(E{row}+IF(K{row}="",0,K{row})>=55,F{row}+IF(J{row}="",0,J{row})>=24),"S",IF(AND(E{row}+IF(K{row}="",0,K{row})>=35,F{row}+IF(J{row}="",0,J{row})>=14),"A",IF(E{row}+IF(K{row}="",0,K{row})>=17,"B","F"))))')
+        ws.cell(row, 9, tier_formula(row))
         ws.cell(row, 10, "")
         ws.cell(row, 11, "")
         ws.cell(row, 12).fill = PatternFill("solid", fgColor=INPUT)

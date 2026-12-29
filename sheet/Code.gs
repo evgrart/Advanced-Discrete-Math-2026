@@ -665,6 +665,48 @@ function refreshPracticeTaskColors_(sheet, layout, previousLast, count, practice
   sheet.setConditionalFormatRules(rules);
 }
 
+function tierFormula_(row, dBonus = 'K', cwBonus = 'J') {
+  const d = `E${row}+IF(${dBonus}${row}="",0,${dBonus}${row})`;
+  const cw = `F${row}+IF(${cwBonus}${row}="",0,${cwBonus}${row})`;
+  return `=IF(A${row}="","",IF(AND(${d}>=45,${cw}>=22),"S",IF(AND(${d}>=30,${cw}>=14),"A",IF(${d}>=7.5,"B","F"))))`;
+}
+
+function applyTierThresholds() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const central = SpreadsheetApp.openById(getCentralId_());
+    const common = central.getSheetByName(DM.common);
+    const ranking = central.getSheetByName(DM.ranking);
+    const first = DM.commonFirstRow;
+    const count = DM.commonLastRow - first + 1;
+    const names = common.getRange(first, 1, count, 1).getValues();
+    const ranked = ranking.getRange(4, 1, count, 1).getValues();
+    const indices = new Map();
+    names.forEach(([name], index) => {
+      const key = String(name).trim();
+      if (!key) return;
+      if (indices.has(key)) throw new Error('В общем списке повторяется ФИО: ' + key);
+      indices.set(key, index);
+    });
+    const order = ranked.map(([name]) => {
+      const key = String(name).trim();
+      if (!key) return -1;
+      if (!indices.has(key)) throw new Error('ФИО из рейтинга отсутствует в общем списке: ' + key);
+      return indices.get(key);
+    });
+    const tiers = common.getRange(first, 9, count, 1);
+    tiers.setFormulas(names.map((_, i) => [tierFormula_(first + i)]));
+    SpreadsheetApp.flush();
+    const values = tiers.getValues();
+    ranking.getRange(4, 5, count, 1).setValues(order.map(i => i < 0 ? [''] : values[i]));
+    SpreadsheetApp.flush();
+    central.toast('Тиры обновлены в общем списке и рейтинге.');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function refreshCentral_legacy() {
   const central = SpreadsheetApp.openById(getCentralId_());
   SpreadsheetApp.flush();
@@ -677,7 +719,7 @@ function refreshCentral_legacy() {
     );
     common.getRange(row, 6).setFormula(`=IF(A${row}="","",SUMIF('${DM.cw}'!$A:$A,A${row},'${DM.cw}'!$D:$D))`);
     common.getRange(row, 7).setFormula(
-      `=IF(A${row}="","",IF(AND(E${row}+IF(I${row}="",0,I${row})>=55,F${row}+IF(H${row}="",0,H${row})>=24),"S",IF(AND(E${row}+IF(I${row}="",0,I${row})>=35,F${row}+IF(H${row}="",0,H${row})>=14),"A",IF(E${row}+IF(I${row}="",0,I${row})>=17,"B","F"))))`
+      tierFormula_(row, 'I', 'H')
     );
     common.getRange(row, 11).setFormula(
       `=IF(OR(A${row}="",J${row}=""),"",IF(G${row}="B",IF(J${row}="неуд","2F",IF(J${row}="уд","3E",IF(J${row}="хорошо","3D","3D/4C"))),IF(G${row}="A",IF(J${row}="неуд","2F",IF(J${row}="уд","3D",IF(J${row}="хорошо","4C","4B/5A"))),IF(G${row}="S",IF(J${row}="неуд","2F",IF(J${row}="уд","3D",IF(J${row}="хорошо","4B/5A","5A"))),""))))`
@@ -822,7 +864,7 @@ function refreshCentral_(central, plusFiles, sheetStates) {
       `=IF(A${row}="","",SUMIF('${DM.cw}'!$A:$A,A${row},'${DM.cw}'!$D:$D))`,
       krStatusFormula_(row, 1),
       krStatusFormula_(row, 2),
-      `=IF(A${row}="","",IF(AND(E${row}+IF(K${row}="",0,K${row})>=55,F${row}+IF(J${row}="",0,J${row})>=24),"S",IF(AND(E${row}+IF(K${row}="",0,K${row})>=35,F${row}+IF(J${row}="",0,J${row})>=14),"A",IF(E${row}+IF(K${row}="",0,K${row})>=17,"B","F"))))`
+      tierFormula_(row)
     ]);
     gradeFormulas.push([finalGradeFormula_(row)]);
   }
